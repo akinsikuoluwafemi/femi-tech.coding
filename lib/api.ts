@@ -16,10 +16,16 @@ export async function apiFetch(endpoint: string, options: RequestInit = {}) {
     headers,
   });
 
-  const data = await response.json();
+  // Some endpoints (e.g. DELETE on Reqres) return 204 with an empty body.
+  const text = await response.text();
+  const data = text ? JSON.parse(text) : null;
 
   if (!response.ok) {
-    throw new Error(data.error || 'Something went wrong');
+    const message =
+      data && typeof data === 'object' && 'error' in data
+        ? String((data as { error?: unknown }).error ?? 'Something went wrong')
+        : 'Something went wrong';
+    throw new Error(message);
   }
 
   return data;
