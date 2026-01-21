@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["ES2017", "DOM"],
+    "types": ["cypress", "node"]
+  },
+  "include": ["**/*.ts"],
+   "exclude": ["node_modules", "cypress", "cypress.config.ts"]
+   
+}
