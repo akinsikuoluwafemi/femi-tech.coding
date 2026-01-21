@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const loginSchema = zod.object({
   email: zod.string().email('Invalid email address'),
@@ -58,6 +59,9 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-slate-100">
       <Card className="w-full max-w-md shadow-2xl border-slate-200 bg-white text-slate-900 dark:bg-card dark:text-card-foreground">
         <CardHeader className="space-y-1">
+          <div className="flex justify-end">
+            <ThemeToggle />
+          </div>
           <CardTitle>Sign In</CardTitle>
           <CardDescription className="text-slate-600 dark:text-muted-foreground">
             Enter your credentials to access your account.
