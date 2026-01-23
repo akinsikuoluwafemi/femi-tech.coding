@@ -20,6 +20,17 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment Variables (Reqres API Key)
+
+This project uses the Reqres mock API. You need to obtain an API key from the Reqres docs and set it as `NEXT_PUBLIC_API_KEY`.
+
+- **Get a key**: from the Reqres documentation at [Reqres](https://reqres.in/).
+- **Local dev**: create `.env.local` in the project root:
+
+```bash
+NEXT_PUBLIC_API_KEY=your_reqres_api_key_here
+```
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
